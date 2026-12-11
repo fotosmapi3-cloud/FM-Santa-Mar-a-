@@ -12,6 +12,6 @@ python3 -m http.server 8000   # y entrar a http://localhost:8000
 ```
 
 - `index.html`, `css/style.css`, `js/app.js`: la página.
-- `data/schedule.js`: grilla de programación 2026 (transcripta de la imagen; **falta confirmar con la radio**).
+- `data/schedule.js`: grilla de programación 2026 (según el listado enviado por la radio).
 - `data/news.json`: noticias de respaldo; en línea se leen de la API de udplay.com.ar.
 - WhatsApp de publicidad: completar `whatsapp` en `js/app.js` (CONFIG).
