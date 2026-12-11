@@ -7,7 +7,8 @@
  {
   "name": "Municipalidad de Chivilcoy",
   "group": "instituciones",
-  "logo": "assets/sponsors/chivilcoy.png"
+  "logo": "assets/sponsors/chivilcoy.png",
+  "wide": true
  },
  {
   "name": "Municipalidad de San Andrés de Giles",
@@ -17,17 +18,20 @@
  {
   "name": "Honorable Concejo Deliberante de Mercedes",
   "group": "instituciones",
-  "logo": "assets/sponsors/hcd-mercedes.png"
+  "logo": "assets/sponsors/hcd-mercedes.png",
+  "bleed": "#1fa0c0"
  },
  {
   "name": "Colegio de Abogados – Departamento Judicial Mercedes",
   "group": "instituciones",
-  "logo": "assets/sponsors/colegio-abogados.png"
+  "logo": "assets/sponsors/colegio-abogados.png",
+  "round": true
  },
  {
   "name": "Colegio de Escribanos de la Provincia de Buenos Aires – Delegación Mercedes",
   "group": "instituciones",
-  "logo": "assets/sponsors/colegio-escribanos.png"
+  "logo": "assets/sponsors/colegio-escribanos.png",
+  "wide": true
  },
  {
   "name": "Asociación Judicial Bonaerense",
@@ -42,12 +46,14 @@
  {
   "name": "Consejo Profesional de Ciencias Económicas de la Provincia de Buenos Aires",
   "group": "instituciones",
-  "logo": "assets/sponsors/consejo-cpba.png"
+  "logo": "assets/sponsors/consejo-cpba.png",
+  "round": true
  },
  {
   "name": "Vecinos x Mercedes",
   "group": "instituciones",
-  "logo": "assets/sponsors/vecinos-x-mercedes.png"
+  "logo": "assets/sponsors/vecinos-x-mercedes.png",
+  "round": true
  },
  {
   "name": "Residencia Geriátrica San Benito",
@@ -57,18 +63,14 @@
  {
   "name": "Ferrero Maderas",
   "group": "comercios",
-  "tile": {
-   "text": "ferrero",
-   "sub": "maderas",
-   "bg": "#5b57c9",
-   "fg": "#ffffff",
-   "accent": ""
-  }
+  "logo": "assets/sponsors/ferrero-maderas.png",
+  "round": true
  },
  {
   "name": "Bicicletería Miguel",
   "group": "comercios",
-  "logo": "assets/sponsors/bicicleteria-miguel.png"
+  "logo": "assets/sponsors/bicicleteria-miguel.png",
+  "round": true
  },
  {
   "name": "Farmacia Damonte",
@@ -78,56 +80,39 @@
  {
   "name": "Farmacia San Patricio",
   "group": "comercios",
-  "tile": {
-   "text": "Farmacia",
-   "sub": "San Patricio",
-   "bg": "#ffffff",
-   "fg": "#2a45a0",
-   "accent": "#2e9b3f"
-  }
+  "logo": "assets/sponsors/farmacia-san-patricio.png",
+  "round": true
  },
  {
   "name": "Herrajes Petrocelli",
   "group": "comercios",
-  "logo": "assets/sponsors/petrocelli.png"
+  "logo": "assets/sponsors/herrajes-petrocelli.png",
+  "wide": true
  },
  {
   "name": "La Pasta de Juan",
   "group": "comercios",
-  "tile": {
-   "text": "La Pasta de Juan",
-   "sub": "",
-   "bg": "#eef5dc",
-   "fg": "#c4302b",
-   "accent": "#3e9b3f"
-  }
+  "logo": "assets/sponsors/pasta-de-juan.png",
+  "wide": true,
+  "bleed": "#eef4dc"
  },
  {
   "name": "Forrajería El Trébol",
   "group": "comercios",
-  "logo": "assets/sponsors/el-trebol.png"
+  "logo": "assets/sponsors/el-trebol.png",
+  "round": true
  },
  {
   "name": "Grupo Parque",
   "group": "comercios",
-  "tile": {
-   "text": "GRUPO PARQUE",
-   "sub": "",
-   "bg": "#ffffff",
-   "fg": "#0a5a46",
-   "accent": "#1b3fa0"
-  }
+  "logo": "assets/sponsors/grupo-parque.png"
  },
  {
   "name": "JP Autos",
   "group": "comercios",
-  "tile": {
-   "text": "JP AUTOS",
-   "sub": "",
-   "bg": "#3a4256",
-   "fg": "#ffffff",
-   "accent": "#e0594a"
-  }
+  "logo": "assets/sponsors/jp-autos.png",
+  "wide": true,
+  "bleed": "#4c505d"
  },
  {
   "name": "La Anónima",
@@ -137,7 +122,8 @@
  {
   "name": "YPF Flynn Hnos.",
   "group": "comercios",
-  "logo": "assets/sponsors/flynn-ypf.png"
+  "logo": "assets/sponsors/flynn-ypf.png",
+  "round": true
  },
  {
   "name": "Agrale",
@@ -147,12 +133,8 @@
  {
   "name": "Taller de Arte María Gabriela Luna",
   "group": "comercios",
-  "tile": {
-   "text": "Taller de Arte",
-   "sub": "María Gabriela Luna",
-   "bg": "#2b2f9c",
-   "fg": "#ffffff",
-   "accent": "#f6c744"
-  }
+  "logo": "assets/sponsors/taller-de-arte.png",
+  "wide": true,
+  "bleed": "#3b3390"
  }
 ]

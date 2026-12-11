@@ -165,14 +165,17 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
 /* ---------- Auspiciantes ---------- */
 .section[hidden]{display:none}
 .spons-title{font-family:var(--display);font-size:1rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:34px 0 14px}
-.spons{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
-.sp{display:grid;place-items:center;height:108px;padding:12px 16px;background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(11,16,51,.08);text-decoration:none;transition:box-shadow .2s,transform .2s}
-a.sp:hover{box-shadow:0 8px 20px rgba(11,16,51,.16);transform:translateY(-2px)}
-.sp img{max-height:84px;max-width:100%;width:auto;height:auto;object-fit:contain}
-.sp.tile{background:var(--bg);color:var(--fg);text-align:center;line-height:1.1;border-bottom:5px solid var(--ac,transparent);padding-bottom:8px}
-.sp.tile.no-ac{border-bottom:0;padding-bottom:12px}
-.sp.tile b{font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:.01em}
-.sp.tile small{display:block;font-size:.78rem;font-weight:600;margin-top:3px;opacity:.9}
+.spons{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));grid-auto-flow:dense;gap:14px}
+.spons li{display:block;min-width:0}
+.spons li.wide{grid-column:span 2}
+.sp{display:flex;align-items:center;justify-content:center;height:112px;padding:10px;background:#fff;border-radius:16px;box-shadow:0 2px 8px rgba(11,16,51,.08);overflow:hidden;text-decoration:none;transition:box-shadow .2s,transform .2s}
+a.sp:hover{transform:translateY(-2px)}
+.sp img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+/* logos redondos: sin tarjeta detrás, el círculo flota con su propia sombra */
+.sp.round{background:none;box-shadow:none;padding:0;overflow:visible}
+.sp.round img{height:112px;max-height:none;max-width:100%;filter:drop-shadow(0 3px 8px rgba(11,16,51,.22))}
+/* logos de cartel/banner: llegan hasta el borde de la tarjeta, con el color de su propio fondo */
+.sp.bleed{padding:0}
 
 /* ---------- Contacto ---------- */
 .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
@@ -248,4 +251,4 @@ a.sp:hover{box-shadow:0 8px 20px rgba(11,16,51,.16);transform:translateY(-2px)}
 .vframe iframe{width:100%;height:100%;border:0;border-radius:16px}
 .vclose{position:absolute;right:0;top:-46px;background:#fff;color:var(--ink);border:0;width:38px;height:38px;border-radius:50%;font-size:1.1rem;cursor:pointer}
 @media (max-width:960px){.yt-grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:760px){.yt-grid{grid-template-columns:1fr}.yt-sub{margin-top:36px}}
+@media (max-width:760px){.yt-grid{grid-template-columns:1fr}.yt-sub{margin-top:36px}.spons{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sp,.sp.round img{height:100px}.sp.round img{max-width:100%}}
