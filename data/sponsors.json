@@ -1,14 +1,20 @@
 [
  {
-  "name": "Municipalidad de Mercedes",
-  "group": "instituciones",
-  "logo": "assets/sponsors/mercedes-municipio.png"
- },
- {
   "name": "Municipalidad de Chivilcoy",
   "group": "instituciones",
   "logo": "assets/sponsors/chivilcoy.png",
   "wide": true
+ },
+ {
+  "name": "Colegio de Escribanos de la Provincia de Buenos Aires – Delegación Mercedes",
+  "group": "instituciones",
+  "logo": "assets/sponsors/colegio-escribanos.png",
+  "wide": true
+ },
+ {
+  "name": "Municipalidad de Mercedes",
+  "group": "instituciones",
+  "logo": "assets/sponsors/mercedes-municipio.png"
  },
  {
   "name": "Municipalidad de San Andrés de Giles",
@@ -22,18 +28,6 @@
   "bleed": "#1fa0c0"
  },
  {
-  "name": "Colegio de Abogados – Departamento Judicial Mercedes",
-  "group": "instituciones",
-  "logo": "assets/sponsors/colegio-abogados.png",
-  "round": true
- },
- {
-  "name": "Colegio de Escribanos de la Provincia de Buenos Aires – Delegación Mercedes",
-  "group": "instituciones",
-  "logo": "assets/sponsors/colegio-escribanos.png",
-  "wide": true
- },
- {
   "name": "Asociación Judicial Bonaerense",
   "group": "instituciones",
   "logo": "assets/sponsors/ajb.png"
@@ -42,6 +36,12 @@
   "name": "AEFIP – Seccional Mercedes",
   "group": "instituciones",
   "logo": "assets/sponsors/aefip.png"
+ },
+ {
+  "name": "Colegio de Abogados – Departamento Judicial Mercedes",
+  "group": "instituciones",
+  "logo": "assets/sponsors/colegio-abogados.png",
+  "round": true
  },
  {
   "name": "Consejo Profesional de Ciencias Económicas de la Provincia de Buenos Aires",
@@ -56,28 +56,6 @@
   "round": true
  },
  {
-  "name": "Residencia Geriátrica San Benito",
-  "group": "comercios",
-  "logo": "assets/sponsors/san-benito.png"
- },
- {
-  "name": "Ferrero Maderas",
-  "group": "comercios",
-  "logo": "assets/sponsors/ferrero-maderas.png",
-  "round": true
- },
- {
-  "name": "Bicicletería Miguel",
-  "group": "comercios",
-  "logo": "assets/sponsors/bicicleteria-miguel.png",
-  "round": true
- },
- {
-  "name": "Farmacia Damonte",
-  "group": "comercios",
-  "logo": "assets/sponsors/farmacia-damonte.png"
- },
- {
   "name": "Farmacia Palma",
   "group": "comercios",
   "logo": "assets/sponsors/farmacia-palma.png",
@@ -85,29 +63,10 @@
   "bleed": "#16307a"
  },
  {
-  "name": "Farmacia San Patricio",
-  "group": "comercios",
-  "logo": "assets/sponsors/farmacia-san-patricio.png",
-  "round": true
- },
- {
   "name": "Herrajes Petrocelli",
   "group": "comercios",
   "logo": "assets/sponsors/herrajes-petrocelli.png",
   "wide": true
- },
- {
-  "name": "La Pasta de Juan",
-  "group": "comercios",
-  "logo": "assets/sponsors/pasta-de-juan.png",
-  "wide": true,
-  "bleed": "#eef4dc"
- },
- {
-  "name": "Forrajería El Trébol",
-  "group": "comercios",
-  "logo": "assets/sponsors/el-trebol.png",
-  "round": true
  },
  {
   "name": "Grupo Parque",
@@ -123,9 +82,54 @@
   "bleed": "#4c505d"
  },
  {
+  "name": "Residencia Geriátrica San Benito",
+  "group": "comercios",
+  "logo": "assets/sponsors/san-benito.png"
+ },
+ {
+  "name": "Farmacia Damonte",
+  "group": "comercios",
+  "logo": "assets/sponsors/farmacia-damonte.png"
+ },
+ {
   "name": "La Anónima",
   "group": "comercios",
   "logo": "assets/sponsors/la-anonima.png"
+ },
+ {
+  "name": "Agrale",
+  "group": "comercios",
+  "logo": "assets/sponsors/agrale.png"
+ },
+ {
+  "name": "Ferrero Maderas",
+  "group": "comercios",
+  "logo": "assets/sponsors/ferrero-maderas.png",
+  "round": true
+ },
+ {
+  "name": "Bicicletería Miguel",
+  "group": "comercios",
+  "logo": "assets/sponsors/bicicleteria-miguel.png",
+  "round": true
+ },
+ {
+  "name": "Farmacia San Patricio",
+  "group": "comercios",
+  "logo": "assets/sponsors/farmacia-san-patricio.png",
+  "round": true
+ },
+ {
+  "name": "La Pasta de Juan",
+  "group": "comercios",
+  "logo": "assets/sponsors/pasta-de-juan.png",
+  "round": true
+ },
+ {
+  "name": "Forrajería El Trébol",
+  "group": "comercios",
+  "logo": "assets/sponsors/el-trebol.png",
+  "round": true
  },
  {
   "name": "YPF Flynn Hnos.",
@@ -134,13 +138,9 @@
   "round": true
  },
  {
-  "name": "Agrale",
-  "group": "comercios",
-  "logo": "assets/sponsors/agrale.png"
- },
- {
   "name": "MGL Cerámicas · María Gabriela Luna",
   "group": "comercios",
-  "logo": "assets/sponsors/taller-de-arte.png"
+  "logo": "assets/sponsors/taller-de-arte.png",
+  "round": true
  }
 ]
