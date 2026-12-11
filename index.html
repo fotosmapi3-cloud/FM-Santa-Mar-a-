@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UDPlay 88.1 · FM Santa María — Radio en vivo de Mercedes, Luján y el oeste bonaerense</title>
+<meta name="description" content="Escuchá UDPlay 88.1 FM Santa María en vivo: radio de Mercedes, Luján y el oeste de Buenos Aires. Programación, noticias y música.">
+<meta name="theme-color" content="#0b1033">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<!-- ================= CABECERA ================= -->
+<header class="site-header" id="top">
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="UDPlay 88.1 FM Santa María, inicio">
+      <img src="assets/logo.png" alt="UDPlay 88.1 — FM Santa María" width="700" height="196">
+    </a>
+
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#envivo">En vivo</a>
+      <a href="#noticias">Noticias</a>
+      <a href="#programacion">Programación</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+      <a class="nav-cta" href="#envivo" data-play>▶ Escuchar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= EN VIVO ================= -->
+<section class="hero" id="envivo" aria-labelledby="hero-title">
+  <div class="wrap hero-in">
+
+    <div class="hero-text">
+      <p class="eyebrow"><span class="dot"></span> EN VIVO · 88.1 MHz</p>
+      <h1 id="hero-title">UDPlay <span>88.1</span></h1>
+      <p class="sub">FM Santa María</p>
+      <p class="tag">Una radio con identidad. Mercedes, Luján y todo el oeste de Buenos Aires.</p>
+
+      <div class="now-card" aria-live="polite">
+        <div class="now-row">
+          <span class="label">Ahora</span>
+          <strong id="now-name">Cargando programación…</strong>
+          <small id="now-host"></small>
+        </div>
+        <div class="now-row next">
+          <span class="label">Después</span>
+          <span id="next-name">—</span>
+          <small id="next-time"></small>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn btn-play" id="hero-play" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="ic-play"><path d="M8 5v14l11-7z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="ic-pause"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+          <span class="btn-text">Escuchar en vivo</span>
+        </button>
+        <a class="btn btn-ghost" href="#programacion">Ver programación</a>
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <div class="tabs" role="tablist" aria-label="Elegí cómo seguir la transmisión">
+        <button role="tab" id="tab-audio" aria-selected="true" aria-controls="panel-audio">Audio</button>
+        <button role="tab" id="tab-video" aria-selected="false" aria-controls="panel-video">Video en vivo</button>
+      </div>
+
+      <div class="panel" id="panel-audio" role="tabpanel" aria-labelledby="tab-audio">
+        <div class="disc" id="disc" aria-hidden="true">
+          <img src="assets/favicon.png" alt="">
+        </div>
+        <div class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="panel-note">Tocá <b>Escuchar en vivo</b>. Si navegás por la página, el audio sigue sonando.</p>
+      </div>
+
+      <div class="panel" id="panel-video" role="tabpanel" aria-labelledby="tab-video" hidden>
+        <div class="video-box" id="video-box" data-src="https://playerv.livecastv.com/video/udplay/1/true/false/V1hwT1UyUkhVblJpUjNSaFZucG5lVlJITVRSalIxSjBWbTF3V2xkRk5IZGFSMnN4WVcxSmVVMUVNRDA9K1I=/16:9//nao"></div>
+        <p class="panel-note">Al abrir el video, el audio de arriba se pausa para que no se superpongan.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= NOTICIAS ================= -->
+<section class="section" id="noticias" aria-labelledby="news-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow dark">UDPlayNews</p>
+        <h2 id="news-title">Últimas noticias</h2>
+      </div>
+      <a class="more" href="https://udplay.com.ar/" target="_blank" rel="noopener">Ver todas →</a>
+    </div>
+
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría">
+      <button class="chip on" data-cat="">Todas</button>
+      <button class="chip" data-cat="Actualidad">Actualidad</button>
+      <button class="chip" data-cat="Cultura">Cultura</button>
+      <button class="chip" data-cat="Deportes">Deportes</button>
+      <button class="chip" data-cat="Musica">Música</button>
+      <button class="chip" data-cat="Sociedad">Sociedad</button>
+    </div>
+
+    <div class="news-grid" id="news-grid" aria-live="polite">
+      <p class="muted">Cargando noticias…</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROGRAMACIÓN ================= -->
+<section class="section alt" id="programacion" aria-labelledby="prog-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow dark">Grilla 2026</p>
+        <h2 id="prog-title">Programación</h2>
+      </div>
+      <p class="muted small">Horarios de Argentina (GMT-3)</p>
+    </div>
+
+    <div class="days" id="days" role="tablist" aria-label="Día de la semana"></div>
+    <ol class="sched" id="sched"></ol>
+  </div>
+</section>
+
+<!-- ================= NOSOTROS ================= -->
+<section class="section" id="nosotros" aria-labelledby="about-title">
+  <div class="wrap about">
+    <div>
+      <p class="eyebrow dark">Quiénes somos</p>
+      <h2 id="about-title">Una nueva forma de hacer radio</h2>
+      <p>UDPlay es una radio inteligente. Nació de la fusión entre los contenidos de <b>Un Día Perfecto Radio</b> y la estructura de <b>FM Santa María 88.1</b>, para dar una forma moderna de hacer radio sin perder la identidad de la 88.1.</p>
+      <p>Apostamos a la renovación permanente para ser un multimedio de referencia, con contenidos culturales e informativos y una fuerte presencia musical internacional, nacional y emergente, sin perder de vista lo que pasa en Mercedes, Luján y todo el oeste de Buenos Aires.</p>
+    </div>
+    <ul class="people">
+      <li><span>Director General</span><strong>Alfredo Uncal</strong></li>
+      <li><span>Director de Programación y Contenidos</span><strong>Cristian E. Kraus</strong></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= AUSPICIANTES ================= -->
+<section class="section alt slim" aria-labelledby="spons-title">
+  <div class="wrap">
+    <h2 id="spons-title" class="small-title">Nos acompañan</h2>
+    <ul class="spons" id="spons">
+      <!-- PENDIENTE: reemplazar por los logos reales de los auspiciantes (hoy están como imágenes en la web actual). -->
+      <li><a href="https://www.facebook.com/Vinilobarmercedes" target="_blank" rel="noopener">Vinilo Bar</a></li>
+      <li><a href="https://www.facebook.com/bistrorestobarmercedes" target="_blank" rel="noopener">Bistró Resto Bar</a></li>
+      <li><a href="https://www.instagram.com/libreria_bigogno/" target="_blank" rel="noopener">Librería Bigogno</a></li>
+      <li><a href="https://www.instagram.com/lacasadelrevestimientomercedes" target="_blank" rel="noopener">La Casa del Revestimiento</a></li>
+      <li><a href="https://fesprosa.org.ar/portal/" target="_blank" rel="noopener">FESPROSA</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section class="section" id="contacto" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow dark">Hablemos</p>
+        <h2 id="contact-title">Contacto</h2>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+      <article class="c-card">
+        <h3>Mandá tu saludo al aire</h3>
+        <p>Llamá a la radio durante la programación.</p>
+        <p class="phones"><a href="tel:+5402323641697">02323 · 15 64 1697</a><br><a href="tel:+5402324592702">02324 · 15 59 2702</a></p>
+        <p class="muted small">Se atiende solo cuando hay gente en la radio.</p>
+      </article>
+
+      <article class="c-card accent">
+        <h3>Publicidad, propuestas e invitados</h3>
+        <p>Para anunciar, proponer una nota o sugerir un invitado, escribinos por WhatsApp. Te respondemos fuera del horario de programación.</p>
+        <!-- PENDIENTE: completar el número real (formato internacional sin + ni espacios, ej: 5492323XXXXXX) -->
+        <a class="btn btn-wa" id="wa-btn" href="#contacto" data-number="">WhatsApp (próximamente)</a>
+      </article>
+
+      <article class="c-card">
+        <h3>Seguinos</h3>
+        <p>Novedades, fotos y programas.</p>
+        <p class="social">
+          <a href="https://www.facebook.com/udplay.881" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.instagram.com/udplay_radio881" target="_blank" rel="noopener">Instagram</a>
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= PIE ================= -->
+<footer class="site-footer">
+  <div class="wrap foot-in">
+    <img src="assets/logo.png" alt="UDPlay 88.1 FM Santa María" width="700" height="196">
+    <p>© UDPlay 88.1 · FM Santa María · Mercedes, Buenos Aires</p>
+  </div>
+</footer>
+
+<!-- ================= REPRODUCTOR FIJO ================= -->
+<div class="player" id="player" role="region" aria-label="Reproductor en vivo">
+  <button class="p-btn" id="p-btn" type="button" aria-label="Reproducir">
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="ic-play"><path d="M8 5v14l11-7z"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="ic-pause"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+  </button>
+  <div class="p-info">
+    <span class="p-live"><i></i>EN VIVO</span>
+    <strong id="p-name">UDPlay 88.1</strong>
+    <small id="p-sub">FM Santa María</small>
+  </div>
+  <label class="p-vol">
+    <span class="sr">Volumen</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+    <input id="p-vol" type="range" min="0" max="1" step="0.05" value="0.8">
+  </label>
+  <audio id="audio" preload="none" src="https://streaming2.locucionar.com/proxy/santamaria?mp=/stream"></audio>
+</div>
+
+<script src="data/schedule.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
