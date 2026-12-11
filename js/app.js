@@ -7,12 +7,12 @@
     newsFallback: 'data/news.json',
     // WhatsApp en formato internacional, sin "+" ni espacios (54 9 + característica + número).
     whatsapp: {
-      ads: '5492324592702',    // Publicidad, propuestas, invitados
-      radio: '5492324463939'   // Saludos al aire (solo en horario de programación)
+      ads: '5492324592702',    // Dirección: propuestas, invitados, publicidad, consultas técnicas
+      radio: '5492324463939'   // Radio: saludos, consultas (solo en horario de programación)
     },
     whatsappText: 'Hola! Los contacto desde la web de UDPlay 88.1.',
-    // URL del canal de YouTube (ej: https://www.youtube.com/@usuario). PENDIENTE.
-    youtube: ''
+    // Canal de YouTube.
+    youtube: 'https://www.youtube.com/@santamariafm'
   };
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
