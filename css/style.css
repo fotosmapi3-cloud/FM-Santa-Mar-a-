@@ -187,9 +187,9 @@ a.sp:hover{transform:translateY(-2px)}
 .c-card h3{font-size:1.25rem;margin-bottom:10px}
 .c-card p{margin:0 0 12px}
 .phones a{font-family:var(--display);font-weight:800;font-size:1.3rem;text-decoration:none}
-.social{display:flex;gap:10px;flex-wrap:wrap}
-.social a{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:10px 18px 10px 14px;font-weight:700;text-decoration:none;box-shadow:0 2px 8px rgba(11,16,51,.1)}
-.social svg{width:22px;height:22px;fill:currentColor;flex:none}
+.social{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.social a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#fff;border-radius:16px;padding:14px 6px;font-size:.9rem;font-weight:700;text-decoration:none;box-shadow:0 2px 8px rgba(11,16,51,.1)}
+.social svg{width:28px;height:28px;fill:currentColor;flex:none}
 .social a:nth-child(1){color:#1877f2}.social a:nth-child(2){color:#d6249f}.social a:nth-child(3){color:#ff0033}
 .social a{color:inherit}
 .social a:nth-child(1) svg{fill:#1877f2}.social a:nth-child(2) svg{fill:#d6249f}.social a:nth-child(3) svg{fill:#ff0033}
@@ -317,3 +317,5 @@ a.sp:hover{transform:translateY(-2px)}
   .section-head .seg{width:100%}.seg button{flex:1}
 }
 #spons-groups{margin-top:26px}
+.sched-note{margin:14px 2px 0}
+.c-card:last-child{display:flex;flex-direction:column}.c-card:last-child .social{flex:1;margin-bottom:0}.c-card:last-child .social a{height:100%;min-height:96px}

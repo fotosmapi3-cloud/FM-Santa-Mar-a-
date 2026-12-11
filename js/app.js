@@ -179,14 +179,15 @@
       nxtDay = (n.day + k) % 7;
       nxt = slotsFor(nxtDay)[0] || null;
     }
-    var nowName = cur ? cur.name : 'Música en UDPlay';
-    var nowHost = cur ? (cur.host || '') : 'Programación musical';
+    var nowName = cur ? cur.name : 'Música e informativos';
+    var nowHost = cur ? (cur.host || '') : '';
     if ($('#now-name')) { $('#now-name').textContent = nowName; $('#now-host').textContent = nowHost; }
     $('#p-name').textContent = nowName;
     $('#p-sub').textContent = cur ? 'UDPlay 88.1 · ' + nowHost : 'UDPlay 88.1 · FM Santa María';
     if (nxt && $('#next-name')) {
       $('#next-name').textContent = nxt.name;
-      $('#next-time').textContent = (nxtDay === n.day ? 'hoy ' : DAYS[nxtDay].toLowerCase() + ' ') + fmt(nxt.start);
+      var when = nxtDay === n.day ? 'hoy ' : (nxtDay === (n.day + 1) % 7 ? 'mañana ' : DAYS[nxtDay].toLowerCase() + ' ');
+      $('#next-time').textContent = when + fmt(nxt.start);
     }
     if ('mediaSession' in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({ title: nowName, artist: 'UDPlay 88.1 · FM Santa María', album: 'En vivo' });
@@ -287,6 +288,8 @@
     if (!$('#yt-grid')) return;
     fetch('data/videos.json').then(function (r) { return r.json(); }).then(function (list) {
       var grid = $('#yt-grid'); grid.innerHTML = '';
+      var seen = {};
+      list = list.filter(function (v) { var k = v.title + '|' + v.date; if (seen[k]) return false; seen[k] = 1; return true; });
       list.slice(0, 6).forEach(function (v) {
         var b = document.createElement('button');
         b.className = 'vcard'; b.type = 'button';
