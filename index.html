@@ -31,6 +31,7 @@
       <a href="#envivo">En vivo</a>
       <a href="#noticias">Noticias</a>
       <a href="#programacion">Programación</a>
+      <a href="#youtube">Videos</a>
       <a href="#nosotros">Nosotros</a>
       <a href="#contacto">Contacto</a>
       <a class="nav-cta" href="#envivo" data-play>▶ Escuchar</a>
@@ -70,6 +71,7 @@
           <span class="btn-text">Escuchar en vivo</span>
         </button>
         <a class="btn btn-ghost" href="#programacion">Ver programación</a>
+        <a class="btn btn-yt" data-yt href="#youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>YouTube</a>
       </div>
     </div>
 
@@ -138,6 +140,23 @@
   </div>
 </section>
 
+<!-- ================= YOUTUBE ================= -->
+<section class="section yt" id="youtube" aria-labelledby="yt-title">
+  <div class="wrap yt-in">
+    <div>
+      <p class="eyebrow">UDPlay en YouTube</p>
+      <h2 id="yt-title">Mirá los programas cuando quieras</h2>
+      <p>También transmitimos en vivo por YouTube. Y si te perdiste un programa, lo podés ver después: entrevistas, invitados y charlas completas.</p>
+      <a class="btn btn-yt big" data-yt href="#youtube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg><span class="yt-label">Ir al canal de YouTube</span></a>
+    </div>
+    <ul class="yt-points">
+      <li><b>En vivo</b>Seguí la transmisión con video.</li>
+      <li><b>On demand</b>Programas completos para ver cuando puedas.</li>
+      <li><b>Invitados</b>Revisá quiénes pasaron por los micrófonos.</li>
+    </ul>
+  </div>
+</section>
+
 <!-- ================= NOSOTROS ================= -->
 <section class="section" id="nosotros" aria-labelledby="about-title">
   <div class="wrap about">
@@ -182,16 +201,16 @@
     <div class="contact-grid">
       <article class="c-card">
         <h3>Mandá tu saludo al aire</h3>
-        <p>Llamá a la radio durante la programación.</p>
+        <p>Escribinos por WhatsApp o llamá mientras hay programa en vivo.</p>
+        <a class="btn btn-wa" data-wa="radio" href="#contacto" target="_blank" rel="noopener">WhatsApp de la radio</a>
         <p class="phones"><a href="tel:+5402323641697">02323 · 15 64 1697</a><br><a href="tel:+5402324592702">02324 · 15 59 2702</a></p>
-        <p class="muted small">Se atiende solo cuando hay gente en la radio.</p>
+        <p class="muted small">Se atiende solo en horario de programación, cuando hay gente en la radio.</p>
       </article>
 
       <article class="c-card accent">
         <h3>Publicidad, propuestas e invitados</h3>
-        <p>Para anunciar, proponer una nota o sugerir un invitado, escribinos por WhatsApp. Te respondemos fuera del horario de programación.</p>
-        <!-- PENDIENTE: completar el número real (formato internacional sin + ni espacios, ej: 5492323XXXXXX) -->
-        <a class="btn btn-wa" id="wa-btn" href="#contacto" data-number="">WhatsApp (próximamente)</a>
+        <p>Para anunciar, proponer una nota o sugerir un invitado, escribinos por WhatsApp.</p>
+        <a class="btn btn-wa" data-wa="ads" href="#contacto" target="_blank" rel="noopener">WhatsApp comercial</a>
       </article>
 
       <article class="c-card">
@@ -200,6 +219,7 @@
         <p class="social">
           <a href="https://www.facebook.com/udplay.881" target="_blank" rel="noopener">Facebook</a>
           <a href="https://www.instagram.com/udplay_radio881" target="_blank" rel="noopener">Instagram</a>
+          <a data-yt href="#youtube" target="_blank" rel="noopener">YouTube</a>
         </p>
       </article>
     </div>

@@ -5,9 +5,14 @@
   var CONFIG = {
     newsApi: 'https://udplay.com.ar/wp-json/wp/v2/posts?per_page=12&_embed=wp:featuredmedia,wp:term&_fields=id,date,link,title,excerpt,_links,_embedded',
     newsFallback: 'data/news.json',
-    // Número de WhatsApp para publicidad/propuestas/invitados, formato internacional sin "+" ni espacios.
-    whatsapp: '',
-    whatsappText: 'Hola! Los contacto desde la web de UDPlay 88.1.'
+    // WhatsApp en formato internacional, sin "+" ni espacios (54 9 + característica + número).
+    whatsapp: {
+      ads: '5492324592702',    // Publicidad, propuestas, invitados
+      radio: '5492324463939'   // Saludos al aire (solo en horario de programación)
+    },
+    whatsappText: 'Hola! Los contacto desde la web de UDPlay 88.1.',
+    // URL del canal de YouTube (ej: https://www.youtube.com/@usuario). PENDIENTE.
+    youtube: ''
   };
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -243,17 +248,20 @@
     });
   });
 
-  /* ---------- WhatsApp ---------- */
-  (function () {
-    var b = $('#wa-btn');
-    if (CONFIG.whatsapp) {
-      b.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(CONFIG.whatsappText);
-      b.target = '_blank'; b.rel = 'noopener'; b.textContent = 'Escribir por WhatsApp';
-    } else {
-      b.setAttribute('aria-disabled', 'true');
-      b.addEventListener('click', function (e) { e.preventDefault(); });
+  /* ---------- WhatsApp y YouTube ---------- */
+  $$('[data-wa]').forEach(function (b) {
+    var num = CONFIG.whatsapp[b.getAttribute('data-wa')];
+    if (num) b.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(CONFIG.whatsappText);
+  });
+  $$('[data-yt]').forEach(function (a) {
+    if (CONFIG.youtube) {
+      a.href = CONFIG.youtube; a.target = '_blank'; a.rel = 'noopener';
+    } else if (a.classList.contains('big')) {
+      a.setAttribute('aria-disabled', 'true');
+      $('.yt-label', a).textContent = 'Canal de YouTube (próximamente)';
+      a.addEventListener('click', function (e) { e.preventDefault(); });
     }
-  })();
+  });
 
   /* ---------- Init ---------- */
   renderDays(); renderSched(); updateNow(); loadNews();

@@ -30,7 +30,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
 .header-in{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
 .brand img{height:44px;width:auto}
 .nav{display:flex;align-items:center;gap:6px}
-.nav a{color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;padding:10px 14px;border-radius:999px;transition:background .2s}
+.nav a{color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;padding:10px 12px;border-radius:999px;transition:background .2s}
 .nav a:hover{background:rgba(255,255,255,.12)}
 .nav .nav-cta{background:var(--pink);margin-left:6px}
 .nav .nav-cta:hover{background:#ff3b8c}
@@ -65,8 +65,18 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
 .btn-play:hover{background:#ff3b8c}
 .btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4)}
 .btn-ghost:hover{background:rgba(255,255,255,.12)}
-.btn-wa{background:#25d366;color:#063b1b;margin-top:8px}
-.btn-wa[aria-disabled=true]{opacity:.6;cursor:default}
+.btn-wa{background:#25d366;color:#063b1b;margin:4px 0 14px}
+.btn-yt{background:#ff0033;color:#fff}
+.btn-yt:hover{background:#ff3355}
+.btn-yt.big{padding:18px 32px;font-size:1.1rem}
+.btn[aria-disabled=true]{opacity:.6;cursor:default}
+.yt{background:linear-gradient(160deg,#1a0a1f,var(--ink));color:#fff}
+.yt h2{color:#fff;margin-bottom:14px}
+.yt p{color:#d4dbff;max-width:52ch;font-size:1.08rem}
+.yt-in{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+.yt-points{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.yt-points li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:16px 20px;color:#d4dbff}
+.yt-points b{display:block;font-family:var(--display);color:#fff;font-size:1.1rem}
 
 /* iconos play/pause conmutables */
 .ic-pause{display:none}
@@ -192,7 +202,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
   .hero-in{grid-template-columns:1fr;gap:32px}
   .news-grid{grid-template-columns:repeat(2,1fr)}
   .card.feature{grid-column:span 2}
-  .about,.contact-grid{grid-template-columns:1fr}
+  .about,.contact-grid,.yt-in{grid-template-columns:1fr}
 }
 @media (max-width:760px){
   .burger{display:block}
