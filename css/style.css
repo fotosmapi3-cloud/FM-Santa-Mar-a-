@@ -224,3 +224,21 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
   .p-vol input{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- Videos de YouTube ---------- */
+.yt-sub{color:#fff;font-size:1.3rem;margin:48px 0 18px}
+.yt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.vcard{display:flex;flex-direction:column;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:0 0 16px;color:#fff;text-align:left;cursor:pointer;font:inherit;overflow:hidden;transition:transform .2s,background .2s}
+.vcard:hover{transform:translateY(-3px);background:rgba(255,255,255,.12)}
+.vthumb{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.vthumb img{width:100%;height:100%;object-fit:cover}
+.vthumb::after{content:"";position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;background:rgba(255,0,51,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 6v12l10-6z'/%3E%3C/svg%3E") center/60% no-repeat}
+.vcard strong{padding:0 16px;font-family:var(--display);font-size:1rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vcard time{padding:0 16px;font-size:.8rem;color:#b9c3ff}
+.vmodal{border:0;padding:0;background:#000;border-radius:16px;width:min(960px,94vw);overflow:visible}
+.vmodal::backdrop{background:rgba(5,8,30,.85)}
+.vframe{aspect-ratio:16/9;width:100%}
+.vframe iframe{width:100%;height:100%;border:0;border-radius:16px}
+.vclose{position:absolute;right:0;top:-46px;background:#fff;color:var(--ink);border:0;width:38px;height:38px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+@media (max-width:960px){.yt-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.yt-grid{grid-template-columns:1fr}.yt-sub{margin-top:36px}}

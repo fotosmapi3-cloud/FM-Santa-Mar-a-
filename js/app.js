@@ -263,7 +263,37 @@
     }
   });
 
+  /* ---------- Videos de YouTube ---------- */
+  var modal = $('#vmodal'), vframe = $('#vframe');
+  function openVideo(id) {
+    pause(); // si suena la radio, se pausa para escuchar el video
+    vframe.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="Video de UDPlay" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+    if (modal.showModal) modal.showModal(); else modal.setAttribute('open', '');
+  }
+  function closeVideo() { vframe.innerHTML = ''; if (modal.close) modal.close(); else modal.removeAttribute('open'); }
+  $('#vclose').addEventListener('click', closeVideo);
+  modal.addEventListener('close', function () { vframe.innerHTML = ''; });
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeVideo(); });
+
+  function loadVideos() {
+    fetch('data/videos.json').then(function (r) { return r.json(); }).then(function (list) {
+      var grid = $('#yt-grid'); grid.innerHTML = '';
+      list.slice(0, 6).forEach(function (v) {
+        var b = document.createElement('button');
+        b.className = 'vcard'; b.type = 'button';
+        var th = document.createElement('div'); th.className = 'vthumb';
+        var im = document.createElement('img'); im.loading = 'lazy'; im.alt = '';
+        im.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; th.appendChild(im);
+        var t = document.createElement('strong'); t.textContent = v.title;
+        var d = document.createElement('time'); d.textContent = dateEs(v.date + 'T12:00:00');
+        b.appendChild(th); b.appendChild(t); b.appendChild(d);
+        b.addEventListener('click', function () { openVideo(v.id); });
+        grid.appendChild(b);
+      });
+    }).catch(function () { $('#yt-grid').innerHTML = ''; });
+  }
+
   /* ---------- Init ---------- */
-  renderDays(); renderSched(); updateNow(); loadNews();
+  renderDays(); renderSched(); updateNow(); loadNews(); loadVideos();
   setInterval(function () { updateNow(); renderSched(); renderDays(); }, 60000);
 })();
