@@ -105,7 +105,8 @@
  {
   "name": "Grupo Parque",
   "group": "comercios",
-  "logo": "assets/sponsors/grupo-parque.png"
+  "logo": "assets/sponsors/grupo-parque.png",
+  "wide": true
  },
  {
   "name": "JP Autos",
@@ -131,10 +132,8 @@
   "logo": "assets/sponsors/agrale.png"
  },
  {
-  "name": "Taller de Arte María Gabriela Luna",
+  "name": "MGL Cerámicas · María Gabriela Luna",
   "group": "comercios",
-  "logo": "assets/sponsors/taller-de-arte.png",
-  "wide": true,
-  "bleed": "#3b3390"
+  "logo": "assets/sponsors/taller-de-arte.png"
  }
 ]
