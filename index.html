@@ -183,18 +183,13 @@
   </div>
 </section>
 
-<!-- ================= AUSPICIANTES ================= -->
-<section class="section alt slim" aria-labelledby="spons-title">
+<!-- ================= AUSPICIANTES =================
+     Se muestra solo si data/sponsors.json tiene auspiciantes. Para agregar uno:
+     1) copiar su logo a assets/sponsors/  2) sumar una línea en data/sponsors.json -->
+<section class="section alt slim" id="auspiciantes" aria-labelledby="spons-title" hidden>
   <div class="wrap">
     <h2 id="spons-title" class="small-title">Nos acompañan</h2>
-    <ul class="spons" id="spons">
-      <!-- PENDIENTE: reemplazar por los logos reales de los auspiciantes (hoy están como imágenes en la web actual). -->
-      <li><a href="https://www.facebook.com/Vinilobarmercedes" target="_blank" rel="noopener">Vinilo Bar</a></li>
-      <li><a href="https://www.facebook.com/bistrorestobarmercedes" target="_blank" rel="noopener">Bistró Resto Bar</a></li>
-      <li><a href="https://www.instagram.com/libreria_bigogno/" target="_blank" rel="noopener">Librería Bigogno</a></li>
-      <li><a href="https://www.instagram.com/lacasadelrevestimientomercedes" target="_blank" rel="noopener">La Casa del Revestimiento</a></li>
-      <li><a href="https://fesprosa.org.ar/portal/" target="_blank" rel="noopener">FESPROSA</a></li>
-    </ul>
+    <ul class="spons" id="spons"></ul>
   </div>
 </section>
 

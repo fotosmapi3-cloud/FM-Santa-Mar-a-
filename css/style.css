@@ -163,9 +163,11 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
 .people strong{font-family:var(--display);font-size:1.3rem}
 
 /* ---------- Auspiciantes ---------- */
-.spons{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
-.spons a{display:block;background:#fff;border-radius:12px;padding:14px 22px;font-weight:700;text-decoration:none;color:var(--ink);box-shadow:0 2px 8px rgba(11,16,51,.08)}
-.spons a:hover{box-shadow:0 6px 16px rgba(11,16,51,.16)}
+.section[hidden]{display:none}
+.spons{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.spons a{display:grid;place-items:center;background:#fff;border-radius:14px;padding:14px 22px;min-width:150px;height:84px;box-shadow:0 2px 8px rgba(11,16,51,.08);transition:box-shadow .2s,transform .2s}
+.spons a:hover{box-shadow:0 8px 20px rgba(11,16,51,.16);transform:translateY(-2px)}
+.spons img{max-height:56px;max-width:170px;width:auto;object-fit:contain}
 
 /* ---------- Contacto ---------- */
 .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}

@@ -1,0 +1,4 @@
+Logos de auspiciantes (solo los que pagan actualmente).
+1) Copiar el logo acá (PNG con fondo transparente, de unos 400 px de ancho).
+2) Sumar una línea en data/sponsors.json, por ejemplo:
+   [ { "name": "Nombre del comercio", "logo": "assets/sponsors/nombre.png", "url": "https://www.instagram.com/usuario" } ]

@@ -293,7 +293,24 @@
     }).catch(function () { $('#yt-grid').innerHTML = ''; });
   }
 
+  /* ---------- Auspiciantes (data/sponsors.json) ---------- */
+  function loadSponsors() {
+    fetch('data/sponsors.json').then(function (r) { return r.json(); }).then(function (list) {
+      if (!list.length) return;
+      var ul = $('#spons'); ul.innerHTML = '';
+      list.forEach(function (sp) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        if (sp.url) { a.href = sp.url; a.target = '_blank'; a.rel = 'noopener sponsored'; }
+        var im = document.createElement('img');
+        im.src = sp.logo; im.alt = sp.name; im.loading = 'lazy';
+        a.appendChild(im); li.appendChild(a); ul.appendChild(li);
+      });
+      $('#auspiciantes').hidden = false;
+    }).catch(function () {});
+  }
+
   /* ---------- Init ---------- */
-  renderDays(); renderSched(); updateNow(); loadNews(); loadVideos();
+  renderDays(); renderSched(); updateNow(); loadNews(); loadVideos(); loadSponsors();
   setInterval(function () { updateNow(); renderSched(); renderDays(); }, 60000);
 })();
