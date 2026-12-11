@@ -184,12 +184,12 @@
 </section>
 
 <!-- ================= AUSPICIANTES =================
-     Se muestra solo si data/sponsors.json tiene auspiciantes. Para agregar uno:
-     1) copiar su logo a assets/sponsors/  2) sumar una línea en data/sponsors.json -->
-<section class="section alt slim" id="auspiciantes" aria-labelledby="spons-title" hidden>
+     Se arma desde data/sponsors.json (grupos "instituciones" y "comercios"). Si está vacío, la sección no se muestra. -->
+<section class="section alt" id="auspiciantes" aria-labelledby="spons-title" hidden>
   <div class="wrap">
-    <h2 id="spons-title" class="small-title">Nos acompañan</h2>
-    <ul class="spons" id="spons"></ul>
+    <p class="eyebrow dark">Gracias por acompañarnos</p>
+    <h2 id="spons-title">Nos acompañan</h2>
+    <div id="spons-groups"></div>
   </div>
 </section>
 

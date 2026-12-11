@@ -294,17 +294,41 @@
   }
 
   /* ---------- Auspiciantes (data/sponsors.json) ---------- */
+  var SPONSOR_GROUPS = [
+    { key: 'instituciones', title: 'Instituciones y organizaciones' },
+    { key: 'comercios', title: 'Comercios y empresas' }
+  ];
+  function sponsorItem(sp) {
+    var li = document.createElement('li');
+    var el = document.createElement(sp.url ? 'a' : 'div');
+    el.className = 'sp';
+    if (sp.url) { el.href = sp.url; el.target = '_blank'; el.rel = 'noopener sponsored'; }
+    el.title = sp.name;
+    if (sp.tile) {
+      el.classList.add('tile');
+      el.style.setProperty('--bg', sp.tile.bg); el.style.setProperty('--fg', sp.tile.fg);
+      if (sp.tile.accent) el.style.setProperty('--ac', sp.tile.accent); else el.classList.add('no-ac');
+      el.setAttribute('role', 'img'); el.setAttribute('aria-label', sp.name);
+      var t = document.createElement('b'); t.textContent = sp.tile.text; el.appendChild(t);
+      if (sp.tile.sub) { var u = document.createElement('small'); u.textContent = sp.tile.sub; el.appendChild(u); }
+    } else {
+      var im = document.createElement('img');
+      im.src = sp.logo; im.alt = sp.name; im.loading = 'lazy'; el.appendChild(im);
+    }
+    li.appendChild(el);
+    return li;
+  }
   function loadSponsors() {
     fetch('data/sponsors.json').then(function (r) { return r.json(); }).then(function (list) {
       if (!list.length) return;
-      var ul = $('#spons'); ul.innerHTML = '';
-      list.forEach(function (sp) {
-        var li = document.createElement('li');
-        var a = document.createElement('a');
-        if (sp.url) { a.href = sp.url; a.target = '_blank'; a.rel = 'noopener sponsored'; }
-        var im = document.createElement('img');
-        im.src = sp.logo; im.alt = sp.name; im.loading = 'lazy';
-        a.appendChild(im); li.appendChild(a); ul.appendChild(li);
+      var box = $('#spons-groups'); box.innerHTML = '';
+      SPONSOR_GROUPS.forEach(function (g) {
+        var items = list.filter(function (sp) { return (sp.group || 'comercios') === g.key; });
+        if (!items.length) return;
+        var h = document.createElement('h3'); h.className = 'spons-title'; h.textContent = g.title;
+        var ul = document.createElement('ul'); ul.className = 'spons';
+        items.forEach(function (sp) { ul.appendChild(sponsorItem(sp)); });
+        box.appendChild(h); box.appendChild(ul);
       });
       $('#auspiciantes').hidden = false;
     }).catch(function () {});

@@ -1,4 +1,13 @@
 Logos de auspiciantes (solo los que pagan actualmente).
-1) Copiar el logo acá (PNG con fondo transparente, de unos 400 px de ancho).
-2) Sumar una línea en data/sponsors.json, por ejemplo:
-   [ { "name": "Nombre del comercio", "logo": "assets/sponsors/nombre.png", "url": "https://www.instagram.com/usuario" } ]
+Se administran desde data/sponsors.json. Hay dos grupos: "instituciones" y "comercios".
+
+Para agregar uno con logo:
+  1) Copiar el logo en esta carpeta (PNG, idealmente con fondo transparente, de ~400 px).
+  2) Sumar un bloque en data/sponsors.json:
+     { "name": "Nombre", "group": "comercios", "logo": "assets/sponsors/nombre.png", "url": "https://www.instagram.com/usuario" }
+  ("url" es opcional.)
+
+Si todavía no tiene logo digital, se puede mostrar una tarjeta con su nombre:
+     { "name": "Nombre", "group": "comercios", "tile": { "text": "Nombre", "sub": "", "bg": "#ffffff", "fg": "#1a2a6c", "accent": "#e0594a" } }
+
+Para sacar un auspiciante, borrar su bloque.

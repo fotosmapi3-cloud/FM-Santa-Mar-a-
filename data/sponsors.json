@@ -1,1 +1,158 @@
-[]
+[
+ {
+  "name": "Municipalidad de Mercedes",
+  "group": "instituciones",
+  "logo": "assets/sponsors/mercedes-municipio.png"
+ },
+ {
+  "name": "Municipalidad de Chivilcoy",
+  "group": "instituciones",
+  "logo": "assets/sponsors/chivilcoy.png"
+ },
+ {
+  "name": "Municipalidad de San Andrés de Giles",
+  "group": "instituciones",
+  "logo": "assets/sponsors/san-andres-de-giles.png"
+ },
+ {
+  "name": "Honorable Concejo Deliberante de Mercedes",
+  "group": "instituciones",
+  "logo": "assets/sponsors/hcd-mercedes.png"
+ },
+ {
+  "name": "Colegio de Abogados – Departamento Judicial Mercedes",
+  "group": "instituciones",
+  "logo": "assets/sponsors/colegio-abogados.png"
+ },
+ {
+  "name": "Colegio de Escribanos de la Provincia de Buenos Aires – Delegación Mercedes",
+  "group": "instituciones",
+  "logo": "assets/sponsors/colegio-escribanos.png"
+ },
+ {
+  "name": "Asociación Judicial Bonaerense",
+  "group": "instituciones",
+  "logo": "assets/sponsors/ajb.png"
+ },
+ {
+  "name": "AEFIP – Seccional Mercedes",
+  "group": "instituciones",
+  "logo": "assets/sponsors/aefip.png"
+ },
+ {
+  "name": "Consejo Profesional de Ciencias Económicas de la Provincia de Buenos Aires",
+  "group": "instituciones",
+  "logo": "assets/sponsors/consejo-cpba.png"
+ },
+ {
+  "name": "Vecinos x Mercedes",
+  "group": "instituciones",
+  "logo": "assets/sponsors/vecinos-x-mercedes.png"
+ },
+ {
+  "name": "Residencia Geriátrica San Benito",
+  "group": "comercios",
+  "logo": "assets/sponsors/san-benito.png"
+ },
+ {
+  "name": "Ferrero Maderas",
+  "group": "comercios",
+  "tile": {
+   "text": "ferrero",
+   "sub": "maderas",
+   "bg": "#5b57c9",
+   "fg": "#ffffff",
+   "accent": ""
+  }
+ },
+ {
+  "name": "Bicicletería Miguel",
+  "group": "comercios",
+  "logo": "assets/sponsors/bicicleteria-miguel.png"
+ },
+ {
+  "name": "Farmacia Damonte",
+  "group": "comercios",
+  "logo": "assets/sponsors/farmacia-damonte.png"
+ },
+ {
+  "name": "Farmacia San Patricio",
+  "group": "comercios",
+  "tile": {
+   "text": "Farmacia",
+   "sub": "San Patricio",
+   "bg": "#ffffff",
+   "fg": "#2a45a0",
+   "accent": "#2e9b3f"
+  }
+ },
+ {
+  "name": "Herrajes Petrocelli",
+  "group": "comercios",
+  "logo": "assets/sponsors/petrocelli.png"
+ },
+ {
+  "name": "La Pasta de Juan",
+  "group": "comercios",
+  "tile": {
+   "text": "La Pasta de Juan",
+   "sub": "",
+   "bg": "#eef5dc",
+   "fg": "#c4302b",
+   "accent": "#3e9b3f"
+  }
+ },
+ {
+  "name": "Forrajería El Trébol",
+  "group": "comercios",
+  "logo": "assets/sponsors/el-trebol.png"
+ },
+ {
+  "name": "Grupo Parque",
+  "group": "comercios",
+  "tile": {
+   "text": "GRUPO PARQUE",
+   "sub": "",
+   "bg": "#ffffff",
+   "fg": "#0a5a46",
+   "accent": "#1b3fa0"
+  }
+ },
+ {
+  "name": "JP Autos",
+  "group": "comercios",
+  "tile": {
+   "text": "JP AUTOS",
+   "sub": "",
+   "bg": "#3a4256",
+   "fg": "#ffffff",
+   "accent": "#e0594a"
+  }
+ },
+ {
+  "name": "La Anónima",
+  "group": "comercios",
+  "logo": "assets/sponsors/la-anonima.png"
+ },
+ {
+  "name": "YPF Flynn Hnos.",
+  "group": "comercios",
+  "logo": "assets/sponsors/flynn-ypf.png"
+ },
+ {
+  "name": "Agrale",
+  "group": "comercios",
+  "logo": "assets/sponsors/agrale.png"
+ },
+ {
+  "name": "Taller de Arte María Gabriela Luna",
+  "group": "comercios",
+  "tile": {
+   "text": "Taller de Arte",
+   "sub": "María Gabriela Luna",
+   "bg": "#2b2f9c",
+   "fg": "#ffffff",
+   "accent": "#f6c744"
+  }
+ }
+]
