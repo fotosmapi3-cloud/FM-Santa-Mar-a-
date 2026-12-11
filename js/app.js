@@ -325,14 +325,13 @@
     fetch('data/sponsors.json').then(function (r) { return r.json(); }).then(function (list) {
       if (!list.length) return;
       var box = $('#spons-groups'); box.innerHTML = '';
-      SPONSOR_GROUPS.forEach(function (g) {
-        var items = list.filter(function (sp) { return (sp.group || 'comercios') === g.key; });
-        if (!items.length) return;
-        var h = document.createElement('h3'); h.className = 'spons-title'; h.textContent = g.title;
-        var ul = document.createElement('ul'); ul.className = 'spons';
-        items.forEach(function (sp) { ul.appendChild(sponsorItem(sp)); });
-        box.appendChild(h); box.appendChild(ul);
-      });
+      // Una sola grilla (sin subtítulos): primero los anchos, después los cuadrados y al final los redondos.
+      var rank = function (sp) { return sp.round ? 2 : (sp.wide ? 0 : 1); };
+      var items = list.map(function (sp, i) { return { sp: sp, i: i }; })
+        .sort(function (a, b) { return rank(a.sp) - rank(b.sp) || a.i - b.i; });
+      var ul = document.createElement('ul'); ul.className = 'spons';
+      items.forEach(function (o) { ul.appendChild(sponsorItem(o.sp)); });
+      box.appendChild(ul);
       $('#auspiciantes').hidden = false;
     }).catch(function () {});
   }

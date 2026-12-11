@@ -1,6 +1,6 @@
 // Programación de UDPlay 88.1 — según el listado enviado por la radio (dic. 2026).
 // days: 0 = Domingo ... 6 = Sábado. Horas en formato 24 h (decimales: 14.5 = 14:30).
-// rep: true = repetición. Para cambiar la grilla, editar solo este archivo.
+// Para cambiar la grilla, editar solo este archivo.
 window.UDP_SCHEDULE = [
   // Lunes a viernes
   { days: [1,2,3,4,5], start: 8,  end: 12, name: "Una mañana por descubrir", host: "Alfredo Uncal" },
@@ -9,7 +9,7 @@ window.UDP_SCHEDULE = [
 
   // Un tiempo que fue hermoso (todos los días)
   { days: [0,1,2,3,4,5,6], start: 12, end: 14, name: "Un tiempo que fue hermoso", host: "Mario Santacruz" },
-  { days: [1,2,3,4,5],     start: 20, end: 22, name: "Un tiempo que fue hermoso", host: "Mario Santacruz", rep: true },
+  { days: [1,2,3,4,5],     start: 20, end: 22, name: "Un tiempo que fue hermoso", host: "Mario Santacruz" },
   { days: [0,6],           start: 22, end: 24, name: "Un tiempo que fue hermoso", host: "Mario Santacruz" },
 
   // Fines de semana

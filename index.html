@@ -49,7 +49,7 @@
       <p class="eyebrow"><span class="dot"></span> EN VIVO · 88.1 MHz</p>
       <h1 id="hero-title">UDPlay <span>88.1</span></h1>
       <p class="sub">FM Santa María</p>
-      <p class="tag">Una radio con identidad. Mercedes, Luján y todo el oeste de Buenos Aires.</p>
+      <p class="tag">Una radio con identidad.</p>
 
       <div class="now-card" aria-live="polite">
         <div class="now-row">
@@ -77,8 +77,8 @@
 
     <div class="hero-media">
       <div class="tabs" role="tablist" aria-label="Elegí cómo seguir la transmisión">
-        <button role="tab" id="tab-audio" aria-selected="true" aria-controls="panel-audio">Audio</button>
-        <button role="tab" id="tab-video" aria-selected="false" aria-controls="panel-video">Video en vivo</button>
+        <button role="tab" id="tab-audio" aria-selected="true" aria-controls="panel-audio">Solo audio</button>
+        <button role="tab" id="tab-video" aria-selected="false" aria-controls="panel-video">Ver con video</button>
       </div>
 
       <div class="panel" id="panel-audio" role="tabpanel" aria-labelledby="tab-audio">
@@ -86,12 +86,12 @@
           <img src="assets/favicon.png" alt="">
         </div>
         <div class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="panel-note">Tocá <b>Escuchar en vivo</b>. Si navegás por la página, el audio sigue sonando.</p>
+        <p class="panel-note">Tocá <b>Escuchar en vivo</b> para sintonizar la radio.</p>
       </div>
 
       <div class="panel" id="panel-video" role="tabpanel" aria-labelledby="tab-video" hidden>
         <div class="video-box" id="video-box" data-src="https://playerv.livecastv.com/video/udplay/1/true/false/V1hwT1UyUkhVblJpUjNSaFZucG5lVlJITVRSalIxSjBWbTF3V2xkRk5IZGFSMnN4WVcxSmVVMUVNRDA9K1I=/16:9//nao"></div>
-        <p class="panel-note">Al abrir el video, el audio de arriba se pausa para que no se superpongan.</p>
+        <p class="panel-note">Mirá la radio en vivo, con imagen.</p>
       </div>
     </div>
 
@@ -103,20 +103,12 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow dark">UDPlayNews</p>
-        <h2 id="news-title">Últimas noticias</h2>
+        <h2 id="news-title">UDPlayNews</h2>
+        <p class="subt">Últimas noticias</p>
       </div>
       <a class="more" href="noticias.html">Ver todas las noticias →</a>
     </div>
 
-    <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría">
-      <button class="chip on" data-cat="">Todas</button>
-      <button class="chip" data-cat="Actualidad">Actualidad</button>
-      <button class="chip" data-cat="Cultura">Cultura</button>
-      <button class="chip" data-cat="Deportes">Deportes</button>
-      <button class="chip" data-cat="Musica">Música</button>
-      <button class="chip" data-cat="Sociedad">Sociedad</button>
-    </div>
 
     <div class="news-grid" id="news-grid" aria-live="polite">
       <p class="muted">Cargando noticias…</p>
@@ -129,8 +121,8 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow dark">Grilla 2026</p>
-        <h2 id="prog-title">Programación</h2>
+        <h2 id="prog-title">Grilla 2026</h2>
+        <p class="subt">Programación</p>
       </div>
       <a class="more" href="programacion.html">Ver la semana completa →</a>
     </div>
@@ -144,15 +136,15 @@
 <section class="section yt" id="youtube" aria-labelledby="yt-title">
   <div class="wrap yt-in">
     <div>
-      <p class="eyebrow">UDPlay en YouTube</p>
-      <h2 id="yt-title">Mirá los programas cuando quieras</h2>
-      <p>También transmitimos en vivo por YouTube. Y si te perdiste un programa, lo podés ver después: entrevistas, invitados y charlas completas.</p>
+      <h2 id="yt-title">UDPlay en YouTube</h2>
+      <p class="subt">Mirá los programas cuando quieras</p>
+      <p>Transmitimos en vivo por YouTube. Si te perdiste un programa, lo podés ver después: entrevistas, invitados y charlas completas en nuestro canal.</p>
       <a class="btn btn-yt big" data-yt href="#youtube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg><span class="yt-label">Ir al canal de YouTube</span></a>
     </div>
     <ul class="yt-points">
       <li><b>En vivo</b>Seguí la transmisión con video.</li>
-      <li><b>On demand</b>Programas completos para ver cuando puedas.</li>
-      <li><b>Invitados</b>Revisá quiénes pasaron por los micrófonos.</li>
+      <li><b>Cuando quieras</b>Programas completos para ver sin apuro.</li>
+      <li><b>Invitados</b>Mirá quiénes pasaron por los micrófonos.</li>
     </ul>
   </div>
 
@@ -187,7 +179,6 @@
      Se arma desde data/sponsors.json (grupos "instituciones" y "comercios"). Si está vacío, la sección no se muestra. -->
 <section class="section alt" id="auspiciantes" aria-labelledby="spons-title" hidden>
   <div class="wrap">
-    <p class="eyebrow dark">Gracias por acompañarnos</p>
     <h2 id="spons-title">Nos acompañan</h2>
     <div id="spons-groups"></div>
   </div>
@@ -198,8 +189,8 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow dark">Hablemos</p>
-        <h2 id="contact-title">Contacto</h2>
+        <h2 id="contact-title">Hablemos</h2>
+        <p class="subt">Contacto</p>
       </div>
     </div>
 
@@ -211,20 +202,19 @@
         <p class="phones"><a href="https://wa.me/5492324463939" target="_blank" rel="noopener">2324 · 46 3939</a></p>
       </article>
 
-      <article class="c-card accent">
-        <h3>Propuestas, invitados y publicidad</h3>
+      <article class="c-card">
+        <h3>WhatsApp del director</h3>
         <p>Para proponer un programa, ser invitado o hacer una consulta publicitaria, escribí a la dirección.</p>
         <a class="btn btn-wa" data-wa="ads" href="#contacto" target="_blank" rel="noopener">Escribir a la dirección</a>
         <p class="phones"><a href="https://wa.me/5492324592702" target="_blank" rel="noopener">2324 · 59 2702</a></p>
       </article>
 
       <article class="c-card">
-        <h3>Seguinos</h3>
-        <p>Novedades, fotos y programas.</p>
+        <h3>Seguinos en nuestras redes</h3>
         <p class="social">
-          <a href="https://www.facebook.com/udplay.881" target="_blank" rel="noopener">Facebook</a>
-          <a href="https://www.instagram.com/udplay_radio881" target="_blank" rel="noopener">Instagram</a>
-          <a data-yt href="#youtube" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.facebook.com/udplay.881" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8S15.8 3.6 14.6 3.6c-2.6 0-4.2 1.6-4.2 4.4v2.5H7.6v3.3h2.8V22z"/></svg>Facebook</a>
+          <a href="https://www.instagram.com/udplay_radio881" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>Instagram</a>
+          <a data-yt href="#youtube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>YouTube</a>
         </p>
       </article>
     </div>
