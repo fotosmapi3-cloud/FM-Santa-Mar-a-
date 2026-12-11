@@ -104,8 +104,7 @@
  {
   "name": "Ferrero Maderas",
   "group": "comercios",
-  "logo": "assets/sponsors/ferrero-maderas.png",
-  "round": true
+  "logo": "assets/sponsors/ferrero-maderas.png"
  },
  {
   "name": "Bicicletería Miguel",
