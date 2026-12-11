@@ -78,6 +78,13 @@
   "logo": "assets/sponsors/farmacia-damonte.png"
  },
  {
+  "name": "Farmacia Palma",
+  "group": "comercios",
+  "logo": "assets/sponsors/farmacia-palma.png",
+  "wide": true,
+  "bleed": "#16307a"
+ },
+ {
   "name": "Farmacia San Patricio",
   "group": "comercios",
   "logo": "assets/sponsors/farmacia-san-patricio.png",
