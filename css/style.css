@@ -253,3 +253,59 @@ a.sp:hover{transform:translateY(-2px)}
 .vclose{position:absolute;right:0;top:-46px;background:#fff;color:var(--ink);border:0;width:38px;height:38px;border-radius:50%;font-size:1.1rem;cursor:pointer}
 @media (max-width:960px){.yt-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:760px){.yt-grid{grid-template-columns:1fr}.yt-sub{margin-top:36px}.spons{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sp,.sp.round img{height:100px}.sp.round img{max-width:100%}}
+
+/* ---------- Páginas internas (Noticias / Programación) ---------- */
+.nav a[aria-current=page]{background:rgba(255,255,255,.16)}
+.page-hero{background:radial-gradient(800px 420px at 90% -20%,rgba(0,183,234,.32),transparent 60%),radial-gradient(600px 400px at 0% 120%,rgba(255,10,108,.22),transparent 60%),linear-gradient(160deg,var(--ink),#22209a 130%);color:#fff;padding:56px 0 52px}
+.page-hero h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:900;letter-spacing:-.02em}
+.page-hero p{color:#d4dbff;max-width:60ch;margin:10px 0 0;font-size:1.08rem}
+.page-hero .eyebrow{margin-bottom:10px}
+.page-hero .now-card{margin:26px 0 0}
+.btn-dark{background:var(--ink);color:#fff;padding:12px 24px}
+.btn-dark:hover{background:var(--blue)}
+.btn-dark:disabled{opacity:.5;cursor:wait}
+.searchbar{display:flex;gap:10px;max-width:560px;margin-bottom:20px}
+.searchbar input{flex:1;min-width:0;font:500 1rem var(--font);padding:12px 18px;border:2px solid #d9dcf0;border-radius:999px;background:#fff;color:var(--text)}
+.searchbar input:focus{outline:none;border-color:var(--blue)}
+.more-wrap{text-align:center;margin-top:34px}
+.more-wrap .btn[hidden]{display:none}
+#news-count{margin:-8px 0 18px}
+#news-list .card.feature{grid-column:span 3}
+#news-list>.muted{grid-column:1/-1}
+
+.seg{display:inline-flex;background:#fff;border:2px solid #d3d8ef;border-radius:999px;padding:3px}
+.seg button{border:0;background:none;font:700 .92rem var(--display);padding:9px 18px;border-radius:999px;cursor:pointer;color:var(--text)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.section-head h2{font-size:clamp(1.5rem,3.2vw,2.1rem)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;align-items:start}
+.wk-day{background:#fff;border-radius:14px;padding:14px 12px 10px;border-top:5px solid var(--cyan)}
+.wk-day.today{border-top-color:var(--pink)}
+.wk-day h3{font-size:1rem;font-weight:900;margin-bottom:10px}
+.wk-day h3 small{font:800 .65rem var(--font);text-transform:uppercase;letter-spacing:.08em;background:var(--pink);color:#fff;padding:2px 7px;border-radius:999px;vertical-align:middle;margin-left:4px}
+.wk-day ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.wk-day li{display:flex;flex-direction:column;gap:1px;padding:8px 9px;border-radius:10px;background:var(--soft);font-size:.82rem;line-height:1.3}
+.wk-day li time{font:800 .72rem var(--display);color:var(--blue)}
+.wk-day li strong{font-weight:700;color:var(--ink)}
+.wk-day li span{color:var(--muted);font-size:.76rem}
+.wk-day li.now{background:var(--ink)}
+.wk-day li.now time{color:#9fe8ff}.wk-day li.now strong{color:#fff}.wk-day li.now span{color:#c4ccff}
+.programs{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.programs>li{background:var(--soft);border-radius:14px;padding:18px 20px;border-left:6px solid var(--blue)}
+.programs h3{font-size:1.05rem;font-weight:800;line-height:1.25}
+.programs .who{margin:4px 0 10px;color:var(--muted);font-size:.92rem}
+.programs ul{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:.85rem;color:var(--text)}
+.programs ul li{padding-left:14px;position:relative}
+.programs ul li::before{content:'';position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--cyan)}
+.prog-foot{margin-top:26px}
+@media (max-width:1100px){.week{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:960px){#news-list .card.feature{grid-column:span 2}.programs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){
+  .page-hero{padding:38px 0 36px}
+  #news-list .card.feature{grid-column:auto}
+  .week{grid-template-columns:1fr}
+  .programs{grid-template-columns:1fr}
+  .searchbar .btn{padding:12px 18px}
+  .slot .badge{justify-self:start}
+  .seg button{white-space:nowrap;padding:9px 10px}
+  .section-head .seg{width:100%}.seg button{flex:1}
+}

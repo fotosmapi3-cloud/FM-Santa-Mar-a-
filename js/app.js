@@ -33,7 +33,7 @@
   }
   function fmt(h) {
     var hh = Math.floor(h), mm = Math.round((h - hh) * 60);
-    return (hh === 24 ? 0 : hh) + (mm ? ':' + String(mm).padStart(2, '0') : '') + ' hs';
+    return hh + (mm ? ':' + String(mm).padStart(2, '0') : '') + ' hs';
   }
   function slotsFor(day) {
     return (window.UDP_SCHEDULE || [])
@@ -50,10 +50,10 @@
 
   function setPlaying(on) {
     document.body.classList.toggle('is-playing', on);
-    [heroBtn, pBtn].forEach(function (b) { b.classList.toggle('is-playing', on); });
+    [heroBtn, pBtn].forEach(function (b) { if (b) b.classList.toggle('is-playing', on); });
     player.classList.toggle('is-playing', on);
     pBtn.setAttribute('aria-label', on ? 'Pausar' : 'Reproducir');
-    $('.btn-text', heroBtn).textContent = on ? 'Pausar' : 'Escuchar en vivo';
+    if (heroBtn) $('.btn-text', heroBtn).textContent = on ? 'Pausar' : 'Escuchar en vivo';
   }
   function play() {
     // En vivo: siempre reconectar para no reproducir audio viejo en buffer.
@@ -68,9 +68,9 @@
   audio.addEventListener('playing', function () { setPlaying(true); });
   audio.addEventListener('pause', function () { setPlaying(false); });
   audio.addEventListener('error', function () { setPlaying(false); });
-  heroBtn.addEventListener('click', toggle);
+  if (heroBtn) heroBtn.addEventListener('click', toggle);
   pBtn.addEventListener('click', toggle);
-  $$('[data-play]').forEach(function (a) { a.addEventListener('click', function () { setTimeout(play, 50); closeMenu(); }); });
+  $$('[data-play]').forEach(function (a) { a.addEventListener('click', function (e) { if (a.hasAttribute('data-stay')) e.preventDefault(); setTimeout(play, 50); closeMenu(); }); });
 
   var vol = $('#p-vol');
   audio.volume = parseFloat(vol.value);
@@ -88,6 +88,7 @@
   var panelAudio = $('#panel-audio'), panelVideo = $('#panel-video'), videoBox = $('#video-box');
 
   function showTab(which) {
+    if (!tabAudio) return;
     var v = which === 'video';
     tabAudio.setAttribute('aria-selected', String(!v));
     tabVideo.setAttribute('aria-selected', String(v));
@@ -107,11 +108,14 @@
   }
   function stopVideo() {
     // Al volver al audio, se descarga el iframe para cortar el video.
+    if (!videoBox) return;
     videoBox.innerHTML = '';
     if (!panelVideo.hidden) showTab('audio');
   }
-  tabAudio.addEventListener('click', function () { stopVideo(); showTab('audio'); });
-  tabVideo.addEventListener('click', function () { showTab('video'); });
+  if (tabAudio) {
+    tabAudio.addEventListener('click', function () { stopVideo(); showTab('audio'); });
+    tabVideo.addEventListener('click', function () { showTab('video'); });
+  }
 
   /* ---------- Menú móvil ---------- */
   var burger = $('#burger'), nav = $('#nav');
@@ -126,6 +130,7 @@
   var selectedDay = arNow().day;
 
   function renderDays() {
+    if (!$('#days')) return;
     var box = $('#days'), today = arNow().day;
     box.innerHTML = '';
     // Orden: Lunes ... Domingo
@@ -140,6 +145,7 @@
     });
   }
   function renderSched() {
+    if (!$('#sched')) return;
     var list = $('#sched'), n = arNow();
     list.innerHTML = '';
     slotsFor(selectedDay).forEach(function (s) {
@@ -175,11 +181,10 @@
     }
     var nowName = cur ? cur.name : 'Música en UDPlay';
     var nowHost = cur ? (cur.host || '') : 'Programación musical';
-    $('#now-name').textContent = nowName;
-    $('#now-host').textContent = nowHost;
+    if ($('#now-name')) { $('#now-name').textContent = nowName; $('#now-host').textContent = nowHost; }
     $('#p-name').textContent = nowName;
     $('#p-sub').textContent = cur ? 'UDPlay 88.1 · ' + nowHost : 'UDPlay 88.1 · FM Santa María';
-    if (nxt) {
+    if (nxt && $('#next-name')) {
       $('#next-name').textContent = nxt.name;
       $('#next-time').textContent = (nxtDay === n.day ? 'hoy ' : DAYS[nxtDay].toLowerCase() + ' ') + fmt(nxt.start);
     }
@@ -206,6 +211,7 @@
     });
   }
   function loadNews() {
+    if (!$('#news-grid')) return;
     fetch(CONFIG.newsApi).then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (d) { news = fromApi(d); renderNews(); })
       .catch(function () {
@@ -241,7 +247,7 @@
     if (!items.length) { grid.innerHTML = '<p class="muted">No hay notas en esta categoría por ahora.</p>'; return; }
     items.slice(0, 7).forEach(function (n, i) { grid.appendChild(card(n, i === 0)); });
   }
-  $$('#chips .chip').forEach(function (c) {
+  if ($('#news-grid')) $$('#chips .chip').forEach(function (c) {
     c.addEventListener('click', function () {
       $$('#chips .chip').forEach(function (x) { x.classList.remove('on'); });
       c.classList.add('on'); activeCat = c.getAttribute('data-cat'); renderNews();
@@ -271,11 +277,14 @@
     if (modal.showModal) modal.showModal(); else modal.setAttribute('open', '');
   }
   function closeVideo() { vframe.innerHTML = ''; if (modal.close) modal.close(); else modal.removeAttribute('open'); }
-  $('#vclose').addEventListener('click', closeVideo);
-  modal.addEventListener('close', function () { vframe.innerHTML = ''; });
-  modal.addEventListener('click', function (e) { if (e.target === modal) closeVideo(); });
+  if (modal) {
+    $('#vclose').addEventListener('click', closeVideo);
+    modal.addEventListener('close', function () { vframe.innerHTML = ''; });
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeVideo(); });
+  }
 
   function loadVideos() {
+    if (!$('#yt-grid')) return;
     fetch('data/videos.json').then(function (r) { return r.json(); }).then(function (list) {
       var grid = $('#yt-grid'); grid.innerHTML = '';
       list.slice(0, 6).forEach(function (v) {
@@ -312,6 +321,7 @@
     return li;
   }
   function loadSponsors() {
+    if (!$('#spons-groups')) return;
     fetch('data/sponsors.json').then(function (r) { return r.json(); }).then(function (list) {
       if (!list.length) return;
       var box = $('#spons-groups'); box.innerHTML = '';
@@ -326,6 +336,10 @@
       $('#auspiciantes').hidden = false;
     }).catch(function () {});
   }
+
+  /* ---------- Utilidades compartidas con las otras páginas ---------- */
+  window.UDP = { $: $, $$: $$, DAYS: DAYS, SHORT: SHORT, CONFIG: CONFIG, arNow: arNow, fmt: fmt, slotsFor: slotsFor,
+    fromApi: fromApi, card: card, dateEs: dateEs, norm: norm };
 
   /* ---------- Init ---------- */
   renderDays(); renderSched(); updateNow(); loadNews(); loadVideos(); loadSponsors();
