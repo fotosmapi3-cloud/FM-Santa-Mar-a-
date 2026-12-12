@@ -77,9 +77,7 @@
  {
   "name": "JP Autos",
   "group": "comercios",
-  "logo": "assets/sponsors/jp-autos.png",
-  "wide": true,
-  "bleed": "#4c505d"
+  "logo": "assets/sponsors/jp-autos.png"
  },
  {
   "name": "Residencia Geriátrica San Benito",
