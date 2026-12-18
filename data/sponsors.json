@@ -144,5 +144,11 @@
   "group": "comercios",
   "logo": "assets/sponsors/taller-de-arte.png",
   "round": true
+ },
+ {
+  "name": "Varitemm",
+  "group": "comercios",
+  "logo": "assets/sponsors/varitemm.png",
+  "round": true
  }
 ]
