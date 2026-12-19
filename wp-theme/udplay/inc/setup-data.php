@@ -131,8 +131,6 @@ function udp_dedupe_seeded() {
 			$k = get_post_meta($id, '_udp_seed', true);
 			if (!$k) continue;
 			if (isset($seen[$k])) {
-				$th = get_post_thumbnail_id($id);
-				if ($th) wp_delete_attachment($th, true);
 				wp_delete_post($id, true);
 				continue;
 			}
@@ -163,3 +161,27 @@ add_action('after_switch_theme', function () {
 	udp_seed_data();
 	flush_rewrite_rules();
 });
+
+/** Repara logos cuyo archivo se perdió (p. ej. por cargas simultáneas): los vuelve a importar desde el tema. */
+function udp_repair_logos() {
+	$defs = [];
+	foreach (udp_default_sponsors() as $i => $s) $defs['a' . $i] = $s;
+	$ids = get_posts(['post_type' => 'udp_auspiciante', 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'no_found_rows' => true]);
+	foreach ($ids as $id) {
+		$k = get_post_meta($id, '_udp_seed', true);
+		if (!$k || !isset($defs[$k])) continue;
+		$th = get_post_thumbnail_id($id);
+		$f = $th ? get_attached_file($th) : '';
+		if ($th && $f && file_exists($f)) continue;
+		if ($th) { delete_post_thumbnail($id); wp_delete_attachment($th, true); }
+		$att = udp_import_logo($defs[$k]['file'], $id, $defs[$k]['name']);
+		if ($att) set_post_thumbnail($id, $att);
+	}
+	update_option('udp_repair_v2', 1, false);
+}
+add_action('init', function () {
+	if (get_option('udp_repair_v2') || !get_option('udp_seeded')) return;
+	if (!current_user_can('manage_options')) return;
+	if (function_exists('set_time_limit')) @set_time_limit(300);
+	udp_repair_logos();
+}, 32);
