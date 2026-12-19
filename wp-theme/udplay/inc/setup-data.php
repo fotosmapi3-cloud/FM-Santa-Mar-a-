@@ -64,6 +64,11 @@ function udp_seed_existing($post_type) {
 
 function udp_seed_data() {
 	if (get_option('udp_seeded')) return;
+	// Candado: si otra visita ya está cargando los datos, esperamos (evita duplicados).
+	if (!add_option('udp_seed_lock', time(), '', false)) {
+		if (time() - (int) get_option('udp_seed_lock') < 300) return;
+		update_option('udp_seed_lock', time(), false);
+	}
 	if (function_exists('set_time_limit')) @set_time_limit(300);
 
 	// Programación: solo si el panel está vacío (no pisamos lo que ya cargaron).
@@ -113,7 +118,34 @@ function udp_seed_data() {
 		}
 	}
 	update_option('udp_seeded', 1, false);
+	delete_option('udp_seed_lock');
+	udp_dedupe_seeded();
 }
+
+/** Borra repetidos de la carga inicial (misma clave _udp_seed): deja el más viejo. Solo toca lo cargado por el tema. */
+function udp_dedupe_seeded() {
+	foreach (['udp_franja', 'udp_auspiciante'] as $pt) {
+		$ids = get_posts(['post_type' => $pt, 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'orderby' => 'ID', 'order' => 'ASC', 'no_found_rows' => true]);
+		$seen = [];
+		foreach ($ids as $id) {
+			$k = get_post_meta($id, '_udp_seed', true);
+			if (!$k) continue;
+			if (isset($seen[$k])) {
+				$th = get_post_thumbnail_id($id);
+				if ($th) wp_delete_attachment($th, true);
+				wp_delete_post($id, true);
+				continue;
+			}
+			$seen[$k] = $id;
+		}
+	}
+	update_option('udp_dedup_v1', 1, false);
+}
+add_action('init', function () {
+	if (get_option('udp_dedup_v1') || !get_option('udp_seeded')) return;
+	if (!current_user_can('manage_options')) return;
+	udp_dedupe_seeded();
+}, 31);
 
 /**
  * También se cargan los datos iniciales cuando el administrador mira la "Vista previa en vivo"
