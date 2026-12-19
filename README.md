@@ -15,3 +15,11 @@ python3 -m http.server 8000   # y entrar a http://localhost:8000
 - `data/schedule.js`: grilla de programación 2026 (según el listado enviado por la radio).
 - `data/news.json`: noticias de respaldo; en línea se leen de la API de udplay.com.ar.
 - WhatsApp de publicidad: completar `whatsapp` en `js/app.js` (CONFIG).
+
+## Tema de WordPress
+
+En `wp-theme/` está el tema para pasar este diseño a la web real (udplay.com.ar):
+- `wp-theme/udplay.zip` → se sube desde *Apariencia → Temas → Añadir nuevo → Subir tema*.
+- `wp-theme/LEEME-INSTALACION.md` → guía paso a paso (copia de seguridad, vista previa, activar, cómo actualizar cada cosa).
+- `wp-theme/udplay/` → código fuente del tema. Si se cambia algo, volver a generar el `.zip` (carpeta `udplay/` en la raíz del zip).
+- `tools/gen_theme_data.py` → regenera los datos iniciales (programación y auspiciantes) a partir de `data/`.
