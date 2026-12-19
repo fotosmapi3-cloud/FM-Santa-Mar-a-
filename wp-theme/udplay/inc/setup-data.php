@@ -51,31 +51,79 @@ function udp_import_logo($file, $post_id, $title) {
 	return (int) $att;
 }
 
+/** Claves de carga inicial ya existentes (para no duplicar si se repite o se corta a la mitad). */
+function udp_seed_existing($post_type) {
+	$ids = get_posts(['post_type' => $post_type, 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'no_found_rows' => true]);
+	$map = [];
+	foreach ($ids as $id) {
+		$k = get_post_meta($id, '_udp_seed', true);
+		if ($k) $map[$k] = $id;
+	}
+	return $map;
+}
+
 function udp_seed_data() {
 	if (get_option('udp_seeded')) return;
+	if (function_exists('set_time_limit')) @set_time_limit(300);
 
-	if (!wp_count_posts('udp_franja')->publish) {
-		foreach (udp_default_slots() as $s) {
+	// Programación: solo si el panel está vacío (no pisamos lo que ya cargaron).
+	$have_slots = udp_seed_existing('udp_franja');
+	if (!$have_slots && !wp_count_posts('udp_franja')->publish) {
+		foreach (udp_default_slots() as $i => $s) {
 			$id = wp_insert_post(['post_type' => 'udp_franja', 'post_status' => 'publish', 'post_title' => $s['name']]);
 			if (!$id || is_wp_error($id)) continue;
+			update_post_meta($id, '_udp_seed', 'f' . $i);
+			update_post_meta($id, '_udp_host', $s['host']);
+			update_post_meta($id, '_udp_days', $s['days']);
+			update_post_meta($id, '_udp_start', $s['start']);
+			update_post_meta($id, '_udp_end', $s['end']);
+		}
+	} elseif ($have_slots && count($have_slots) < count(udp_default_slots())) {
+		// Una carga anterior quedó a medias: se completan las que faltan.
+		foreach (udp_default_slots() as $i => $s) {
+			if (isset($have_slots['f' . $i])) continue;
+			$id = wp_insert_post(['post_type' => 'udp_franja', 'post_status' => 'publish', 'post_title' => $s['name']]);
+			if (!$id || is_wp_error($id)) continue;
+			update_post_meta($id, '_udp_seed', 'f' . $i);
 			update_post_meta($id, '_udp_host', $s['host']);
 			update_post_meta($id, '_udp_days', $s['days']);
 			update_post_meta($id, '_udp_start', $s['start']);
 			update_post_meta($id, '_udp_end', $s['end']);
 		}
 	}
-	if (!wp_count_posts('udp_auspiciante')->publish) {
+
+	// Auspiciantes: uno por uno, retomando donde se haya cortado.
+	$have_sp = udp_seed_existing('udp_auspiciante');
+	if ($have_sp || !wp_count_posts('udp_auspiciante')->publish) {
 		foreach (udp_default_sponsors() as $i => $s) {
-			$id = wp_insert_post(['post_type' => 'udp_auspiciante', 'post_status' => 'publish', 'post_title' => $s['name'], 'menu_order' => $i]);
-			if (!$id || is_wp_error($id)) continue;
-			update_post_meta($id, '_udp_form', $s['form']);
-			update_post_meta($id, '_udp_color', $s['color']);
-			$att = udp_import_logo($s['file'], $id, $s['name']);
-			if ($att) set_post_thumbnail($id, $att);
+			$key = 'a' . $i;
+			if (isset($have_sp[$key])) {
+				$id = $have_sp[$key];
+			} else {
+				$id = wp_insert_post(['post_type' => 'udp_auspiciante', 'post_status' => 'publish', 'post_title' => $s['name'], 'menu_order' => $i]);
+				if (!$id || is_wp_error($id)) continue;
+				update_post_meta($id, '_udp_seed', $key);
+				update_post_meta($id, '_udp_form', $s['form']);
+				update_post_meta($id, '_udp_color', $s['color']);
+			}
+			if (!has_post_thumbnail($id)) {
+				$att = udp_import_logo($s['file'], $id, $s['name']);
+				if ($att) set_post_thumbnail($id, $att);
+			}
 		}
 	}
 	update_option('udp_seeded', 1, false);
 }
+
+/**
+ * También se cargan los datos iniciales cuando el administrador mira la "Vista previa en vivo"
+ * (así se ve completo antes de activar). No crea páginas ni toca nada del tema actual.
+ */
+add_action('init', function () {
+	if (get_option('udp_seeded')) return;
+	if (!is_customize_preview() || !current_user_can('manage_options')) return;
+	udp_seed_data();
+}, 30);
 
 add_action('after_switch_theme', function () {
 	udp_ensure_template_page('Noticias', 'noticias', 'template-noticias.php');
