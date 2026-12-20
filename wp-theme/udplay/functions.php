@@ -4,7 +4,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('UDP_VERSION', '1.0.0');
+define('UDP_VERSION', '1.0.0.' . (int) @filemtime(__FILE__) . (int) @filemtime(__DIR__ . '/style.css'));
 
 require_once get_template_directory() . '/inc/options.php';
 require_once get_template_directory() . '/inc/post-types.php';

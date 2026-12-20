@@ -142,7 +142,7 @@ $prog_url = udp_prog_url();
 <section class="section" id="nosotros" aria-labelledby="about-title">
   <div class="wrap about">
     <div>
-      <p class="eyebrow dark">Quiénes somos</p>
+      <p class="eyebrow dark">¿Quiénes somos?</p>
       <h2 id="about-title">Una nueva forma de hacer radio</h2>
       <p>UDPlay es una radio inteligente. Nació de la fusión entre los contenidos de <b>Un Día Perfecto Radio</b> y la estructura de <b>FM Santa María 88.1</b>, para dar una forma moderna de hacer radio sin perder la identidad de la 88.1.</p>
       <p>Apostamos a la renovación permanente para ser un multimedio de referencia, con contenidos culturales e informativos y una fuerte presencia musical internacional, nacional y emergente, sin perder de vista lo que pasa en Mercedes y la región.</p>
