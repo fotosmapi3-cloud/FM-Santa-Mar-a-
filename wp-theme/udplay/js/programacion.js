@@ -6,7 +6,7 @@
   var $ = U.$, $$ = U.$$;
   var ORDER = [1, 2, 3, 4, 5, 6, 0];                 // lunes a domingo
   var FULL = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
-  var ABBR = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+  var ABBR = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 
   /* ----- vistas: por día / semana ----- */
   var views = { day: $('#view-day'), week: $('#view-week') };
@@ -53,12 +53,11 @@
     }
     runs.push(cur);
     var parts = runs.map(function (r) {
-      if (r.length >= 3) return cap(ABBR[r[0]]) + ' a ' + ABBR[r[r.length - 1]];
-      return r.map(function (d, i) { return i ? ABBR[d] : cap(ABBR[d]); }).join(' y ');
+      if (r.length >= 3) return ABBR[r[0]] + ' a ' + ABBR[r[r.length - 1]];
+      return r.map(function (d) { return ABBR[d]; }).join(' y ');
     });
-    return parts.length > 1 ? parts.slice(0, -1).join(', ') + ' y ' + parts[parts.length - 1].toLowerCase() : parts[0];
+    return parts.length > 1 ? parts.slice(0, -1).join(', ') + ' y ' + parts[parts.length - 1] : parts[0];
   }
-  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
   function renderPrograms() {
     var map = {}, order = [];

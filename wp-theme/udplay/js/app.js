@@ -22,7 +22,8 @@
   }
   function fmt(h) {
     var hh = Math.floor(h), mm = Math.round((h - hh) * 60);
-    return hh + (mm ? ':' + String(mm).padStart(2, '0') : '') + ' hs';
+    if (hh >= 24) hh -= 24;
+    return (hh === 0 ? '00' : hh) + (mm ? ':' + String(mm).padStart(2, '0') : '') + ' hs';
   }
   function slotsFor(day) {
     return (window.UDP_SCHEDULE || [])
@@ -175,7 +176,7 @@
     $('#p-sub').textContent = cur ? 'UDPlay 88.1 · ' + nowHost : 'UDPlay 88.1 · FM Santa María';
     if (nxt && $('#next-name')) {
       $('#next-name').textContent = nxt.name;
-      var when = nxtDay === n.day ? 'hoy ' : (nxtDay === (n.day + 1) % 7 ? 'mañana ' : DAYS[nxtDay].toLowerCase() + ' ');
+      var when = nxtDay === n.day ? 'hoy ' : (nxtDay === (n.day + 1) % 7 ? 'mañana ' : DAYS[nxtDay] + ' ');
       $('#next-time').textContent = when + fmt(nxt.start);
     }
     if ('mediaSession' in navigator) {
